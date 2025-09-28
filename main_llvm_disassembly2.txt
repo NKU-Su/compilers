@@ -1,0 +1,156 @@
+
+main_llvm：     文件格式 elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <_init>:
+    1000:	f3 0f 1e fa          	endbr64
+    1004:	48 83 ec 08          	sub    $0x8,%rsp
+    1008:	48 8b 05 e1 2f 00 00 	mov    0x2fe1(%rip),%rax        # 3ff0 <__gmon_start__@Base>
+    100f:	48 85 c0             	test   %rax,%rax
+    1012:	74 02                	je     1016 <_init+0x16>
+    1014:	ff d0                	call   *%rax
+    1016:	48 83 c4 08          	add    $0x8,%rsp
+    101a:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <_ZNSirsERi@plt-0x10>:
+    1020:	ff 35 72 2f 00 00    	push   0x2f72(%rip)        # 3f98 <_GLOBAL_OFFSET_TABLE_+0x8>
+    1026:	ff 25 74 2f 00 00    	jmp    *0x2f74(%rip)        # 3fa0 <_GLOBAL_OFFSET_TABLE_+0x10>
+    102c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000001030 <_ZNSirsERi@plt>:
+    1030:	ff 25 72 2f 00 00    	jmp    *0x2f72(%rip)        # 3fa8 <_ZNSirsERi@GLIBCXX_3.4>
+    1036:	68 00 00 00 00       	push   $0x0
+    103b:	e9 e0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001040 <_ZNSolsEPFRSoS_E@plt>:
+    1040:	ff 25 6a 2f 00 00    	jmp    *0x2f6a(%rip)        # 3fb0 <_ZNSolsEPFRSoS_E@GLIBCXX_3.4>
+    1046:	68 01 00 00 00       	push   $0x1
+    104b:	e9 d0 ff ff ff       	jmp    1020 <_init+0x20>
+
+0000000000001050 <_ZNSolsEi@plt>:
+    1050:	ff 25 62 2f 00 00    	jmp    *0x2f62(%rip)        # 3fb8 <_ZNSolsEi@GLIBCXX_3.4>
+    1056:	68 02 00 00 00       	push   $0x2
+    105b:	e9 c0 ff ff ff       	jmp    1020 <_init+0x20>
+
+Disassembly of section .plt.got:
+
+0000000000001060 <__cxa_finalize@plt>:
+    1060:	ff 25 5a 2f 00 00    	jmp    *0x2f5a(%rip)        # 3fc0 <__cxa_finalize@GLIBC_2.2.5>
+    1066:	66 90                	xchg   %ax,%ax
+
+Disassembly of section .text:
+
+0000000000001070 <_start>:
+    1070:	f3 0f 1e fa          	endbr64
+    1074:	31 ed                	xor    %ebp,%ebp
+    1076:	49 89 d1             	mov    %rdx,%r9
+    1079:	5e                   	pop    %rsi
+    107a:	48 89 e2             	mov    %rsp,%rdx
+    107d:	48 83 e4 f0          	and    $0xfffffffffffffff0,%rsp
+    1081:	50                   	push   %rax
+    1082:	54                   	push   %rsp
+    1083:	45 31 c0             	xor    %r8d,%r8d
+    1086:	31 c9                	xor    %ecx,%ecx
+    1088:	48 8d 3d d1 00 00 00 	lea    0xd1(%rip),%rdi        # 1160 <main>
+    108f:	ff 15 3b 2f 00 00    	call   *0x2f3b(%rip)        # 3fd0 <__libc_start_main@GLIBC_2.34>
+    1095:	f4                   	hlt
+    1096:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+    109d:	00 00 00 
+
+00000000000010a0 <deregister_tm_clones>:
+    10a0:	48 8d 3d 69 2f 00 00 	lea    0x2f69(%rip),%rdi        # 4010 <__TMC_END__>
+    10a7:	48 8d 05 62 2f 00 00 	lea    0x2f62(%rip),%rax        # 4010 <__TMC_END__>
+    10ae:	48 39 f8             	cmp    %rdi,%rax
+    10b1:	74 15                	je     10c8 <deregister_tm_clones+0x28>
+    10b3:	48 8b 05 26 2f 00 00 	mov    0x2f26(%rip),%rax        # 3fe0 <_ITM_deregisterTMCloneTable@Base>
+    10ba:	48 85 c0             	test   %rax,%rax
+    10bd:	74 09                	je     10c8 <deregister_tm_clones+0x28>
+    10bf:	ff e0                	jmp    *%rax
+    10c1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    10c8:	c3                   	ret
+    10c9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+00000000000010d0 <register_tm_clones>:
+    10d0:	48 8d 3d 39 2f 00 00 	lea    0x2f39(%rip),%rdi        # 4010 <__TMC_END__>
+    10d7:	48 8d 35 32 2f 00 00 	lea    0x2f32(%rip),%rsi        # 4010 <__TMC_END__>
+    10de:	48 29 fe             	sub    %rdi,%rsi
+    10e1:	48 89 f0             	mov    %rsi,%rax
+    10e4:	48 c1 ee 3f          	shr    $0x3f,%rsi
+    10e8:	48 c1 f8 03          	sar    $0x3,%rax
+    10ec:	48 01 c6             	add    %rax,%rsi
+    10ef:	48 d1 fe             	sar    $1,%rsi
+    10f2:	74 14                	je     1108 <register_tm_clones+0x38>
+    10f4:	48 8b 05 fd 2e 00 00 	mov    0x2efd(%rip),%rax        # 3ff8 <_ITM_registerTMCloneTable@Base>
+    10fb:	48 85 c0             	test   %rax,%rax
+    10fe:	74 08                	je     1108 <register_tm_clones+0x38>
+    1100:	ff e0                	jmp    *%rax
+    1102:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+    1108:	c3                   	ret
+    1109:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001110 <__do_global_dtors_aux>:
+    1110:	f3 0f 1e fa          	endbr64
+    1114:	80 3d f5 2e 00 00 00 	cmpb   $0x0,0x2ef5(%rip)        # 4010 <__TMC_END__>
+    111b:	75 2b                	jne    1148 <__do_global_dtors_aux+0x38>
+    111d:	55                   	push   %rbp
+    111e:	48 83 3d 9a 2e 00 00 	cmpq   $0x0,0x2e9a(%rip)        # 3fc0 <__cxa_finalize@GLIBC_2.2.5>
+    1125:	00 
+    1126:	48 89 e5             	mov    %rsp,%rbp
+    1129:	74 0c                	je     1137 <__do_global_dtors_aux+0x27>
+    112b:	48 8b 3d d6 2e 00 00 	mov    0x2ed6(%rip),%rdi        # 4008 <__dso_handle>
+    1132:	e8 29 ff ff ff       	call   1060 <__cxa_finalize@plt>
+    1137:	e8 64 ff ff ff       	call   10a0 <deregister_tm_clones>
+    113c:	c6 05 cd 2e 00 00 01 	movb   $0x1,0x2ecd(%rip)        # 4010 <__TMC_END__>
+    1143:	5d                   	pop    %rbp
+    1144:	c3                   	ret
+    1145:	0f 1f 00             	nopl   (%rax)
+    1148:	c3                   	ret
+    1149:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001150 <frame_dummy>:
+    1150:	f3 0f 1e fa          	endbr64
+    1154:	e9 77 ff ff ff       	jmp    10d0 <register_tm_clones>
+    1159:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001160 <main>:
+    1160:	55                   	push   %rbp
+    1161:	48 89 e5             	mov    %rsp,%rbp
+    1164:	48 83 ec 10          	sub    $0x10,%rsp
+    1168:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%rbp)
+    116f:	48 8b 3d 72 2e 00 00 	mov    0x2e72(%rip),%rdi        # 3fe8 <_ZSt3cin@GLIBCXX_3.4>
+    1176:	48 8d 75 f4          	lea    -0xc(%rbp),%rsi
+    117a:	e8 b1 fe ff ff       	call   1030 <_ZNSirsERi@plt>
+    117f:	c7 45 fc 02 00 00 00 	movl   $0x2,-0x4(%rbp)
+    1186:	c7 45 f8 01 00 00 00 	movl   $0x1,-0x8(%rbp)
+    118d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+    1190:	3b 45 f4             	cmp    -0xc(%rbp),%eax
+    1193:	7f 15                	jg     11aa <main+0x4a>
+    1195:	8b 45 f8             	mov    -0x8(%rbp),%eax
+    1198:	0f af 45 fc          	imul   -0x4(%rbp),%eax
+    119c:	89 45 f8             	mov    %eax,-0x8(%rbp)
+    119f:	8b 45 fc             	mov    -0x4(%rbp),%eax
+    11a2:	83 c0 01             	add    $0x1,%eax
+    11a5:	89 45 fc             	mov    %eax,-0x4(%rbp)
+    11a8:	eb e3                	jmp    118d <main+0x2d>
+    11aa:	8b 75 f8             	mov    -0x8(%rbp),%esi
+    11ad:	48 8b 3d 24 2e 00 00 	mov    0x2e24(%rip),%rdi        # 3fd8 <_ZSt4cout@GLIBCXX_3.4>
+    11b4:	e8 97 fe ff ff       	call   1050 <_ZNSolsEi@plt>
+    11b9:	48 8b 35 08 2e 00 00 	mov    0x2e08(%rip),%rsi        # 3fc8 <_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_@GLIBCXX_3.4>
+    11c0:	48 89 c7             	mov    %rax,%rdi
+    11c3:	e8 78 fe ff ff       	call   1040 <_ZNSolsEPFRSoS_E@plt>
+    11c8:	31 c0                	xor    %eax,%eax
+    11ca:	48 83 c4 10          	add    $0x10,%rsp
+    11ce:	5d                   	pop    %rbp
+    11cf:	c3                   	ret
+
+Disassembly of section .fini:
+
+00000000000011d0 <_fini>:
+    11d0:	f3 0f 1e fa          	endbr64
+    11d4:	48 83 ec 08          	sub    $0x8,%rsp
+    11d8:	48 83 c4 08          	add    $0x8,%rsp
+    11dc:	c3                   	ret

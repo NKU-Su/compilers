@@ -1,0 +1,56 @@
+
+main_riscv.o：     文件格式 elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	1101                	addi	sp,sp,-32
+   2:	ec06                	sd	ra,24(sp)
+   4:	e822                	sd	s0,16(sp)
+   6:	1000                	addi	s0,sp,32
+   8:	fe440793          	addi	a5,s0,-28
+   c:	85be                	mv	a1,a5
+   e:	000007b7          	lui	a5,0x0
+  12:	00078513          	mv	a0,a5
+  16:	00000097          	auipc	ra,0x0
+  1a:	000080e7          	jalr	ra # 16 <main+0x16>
+  1e:	4789                	li	a5,2
+  20:	fef42623          	sw	a5,-20(s0)
+  24:	4785                	li	a5,1
+  26:	fef42423          	sw	a5,-24(s0)
+  2a:	a839                	j	48 <.L2>
+
+000000000000002c <.L3>:
+  2c:	fe842783          	lw	a5,-24(s0)
+  30:	873e                	mv	a4,a5
+  32:	fec42783          	lw	a5,-20(s0)
+  36:	02f707bb          	mulw	a5,a4,a5
+  3a:	fef42423          	sw	a5,-24(s0)
+  3e:	fec42783          	lw	a5,-20(s0)
+  42:	2785                	addiw	a5,a5,1 # 1 <main+0x1>
+  44:	fef42623          	sw	a5,-20(s0)
+
+0000000000000048 <.L2>:
+  48:	fe442783          	lw	a5,-28(s0)
+  4c:	fec42703          	lw	a4,-20(s0)
+  50:	2701                	sext.w	a4,a4
+  52:	fce7dde3          	bge	a5,a4,2c <.L3>
+  56:	fe842783          	lw	a5,-24(s0)
+  5a:	85be                	mv	a1,a5
+  5c:	000007b7          	lui	a5,0x0
+  60:	00078513          	mv	a0,a5
+  64:	00000097          	auipc	ra,0x0
+  68:	000080e7          	jalr	ra # 64 <.L2+0x1c>
+  6c:	872a                	mv	a4,a0
+  6e:	000007b7          	lui	a5,0x0
+  72:	00078593          	mv	a1,a5
+  76:	853a                	mv	a0,a4
+  78:	00000097          	auipc	ra,0x0
+  7c:	000080e7          	jalr	ra # 78 <.L2+0x30>
+  80:	4781                	li	a5,0
+  82:	853e                	mv	a0,a5
+  84:	60e2                	ld	ra,24(sp)
+  86:	6442                	ld	s0,16(sp)
+  88:	6105                	addi	sp,sp,32
+  8a:	8082                	ret

@@ -1,0 +1,22 @@
+# PowerPoint 临时文件
+~$*.pptx
+~$*.docx
+~$*.xlsx
+
+# 编译产物
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+
+# IDE 和编辑器文件
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
